@@ -22,7 +22,7 @@
 
 SETUPS=(
     "Rel:r-4-6:bioc-release"
-    "Dev:r-4-6:bioc-devel"
+    "Dev:r-devel:bioc-devel"
     "Old:r-4-5:bioc-oldrel"
 )
 
