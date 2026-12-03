@@ -8,6 +8,8 @@ if [[ ${1} = "README.md" || ${1} = "copyCONFIG.sh" ]]; then
     echo "Nothing to do with ${1}"
 elif [[ ${1} = "ssh-slash-config" ]]; then
     cp -vn ./${1} $HOME/.ssh/config
+elif [[ ${1} = "air.toml" ]]; then
+    cp -vn ./${1} $HOME/${1}
 elif [[ ${1} = "buildr.sh" ]]; then
     mkdir -p $HOME/src/svn
     ln -vs $HOME/github/config/buildr/${1} $HOME/src/svn/${1}

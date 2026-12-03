@@ -53,3 +53,20 @@ instead of hard-coding it:
 ```
 R_LIBS_USER=${R_BIOC_LIB-/home/username/R/bioc-release}
 ```
+
+## Air (R formatter) fork
+
+`install-air-fork.sh` builds [LiNk-NY/air](https://github.com/LiNk-NY/air),
+a fork of [Air](https://github.com/posit-dev/air) that does not add braces
+around one-line `if`/`else` branches and keeps a function's `{` on its own
+line when written that way. It needs Rust ([rustup](https://rustup.rs)).
+
+```
+./install-air-fork.sh         # clone/update ~/gh/air, build, install ~/.local/bin/air
+./install-air-fork.sh <ref>   # build another branch, tag or commit
+```
+
+The previous `~/.local/bin/air` is kept as `air.bak`, and `air.toml` (style
+settings) is copied to `~/air.toml` if there is none. Editors use their own
+bundled Air; in Positron / VS Code set `"air.executableStrategy": "environment"`
+to use this build, and in RStudio use `air-rstudio-wrapper.sh`.
