@@ -1,4 +1,5 @@
 set completion-ignore-case On
+set completion-map-case On
 
 $include /etc/inputrc
 set editing-mode vi
