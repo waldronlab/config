@@ -16,6 +16,10 @@
 #   ./install-air-fork.sh            # build and install fork main
 #   ./install-air-fork.sh <ref>      # build a branch, tag or commit instead
 #
+# With no <ref>, the local `main` branch is fast-forwarded to fork/main and
+# left checked out; the script stops if local `main` has diverged. With a
+# <ref>, that ref is checked out as a detached HEAD so no branch moves.
+#
 # Re-run to pick up new commits on the fork. Running the official Air
 # installer afterwards replaces ~/.local/bin/air with the official release.
 
@@ -23,7 +27,7 @@ set -euo pipefail
 
 FORK_URL="https://github.com/LiNk-NY/air.git"
 UPSTREAM_URL="https://github.com/posit-dev/air.git"
-REF="${1:-fork/main}"
+REF="${1:-}"
 AIR_SRC="${AIR_SRC:-$HOME/gh/air}"
 BIN_DIR="${AIR_BIN_DIR:-$HOME/.local/bin}"
 CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -51,7 +55,21 @@ if [ -n "$(git -C "$AIR_SRC" status --porcelain --untracked-files=no)" ]; then
     echo "$AIR_SRC has uncommitted changes; commit or stash them first." >&2
     exit 1
 fi
-git -C "$AIR_SRC" checkout --detach "$REF"
+if [ -z "$REF" ]; then
+    # build fork main on the local main branch
+    if git -C "$AIR_SRC" show-ref --verify --quiet refs/heads/main; then
+        git -C "$AIR_SRC" switch main
+    else
+        git -C "$AIR_SRC" switch -c main --track fork/main
+    fi
+    if ! git -C "$AIR_SRC" merge --ff-only fork/main; then
+        echo "Local main in $AIR_SRC has diverged from fork/main;" \
+            "reconcile it or pass a ref." >&2
+        exit 1
+    fi
+else
+    git -C "$AIR_SRC" checkout --detach "$REF"
+fi
 
 # 2. build (rust-toolchain.toml in the repo selects the Rust version)
 (cd "$AIR_SRC" && cargo build --release --package air)
