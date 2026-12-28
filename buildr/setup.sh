@@ -9,11 +9,22 @@ set -euo pipefail
 
 if [ "$(uname -s)" != "Darwin" ]; then
     ## install dependencies
-    apt-get build-dep r-base r-base-core
-    apt-get install
-    apt-get install make subversion ccache build-essential libreadline-dev \
-    gfortran xorg-dev libbz2-dev liblzma-dev libpcre2-dev \
-    libcurl4 libcurl4-openssl-dev libblas-dev libtirpc-dev
+    if command -v pacman >/dev/null 2>&1; then
+        ## Arch Linux; -Syu because partial upgrades are unsupported
+        sudo pacman -Syu --needed base-devel subversion rsync ccache \
+            gcc-fortran readline bzip2 xz zstd libdeflate pcre2 curl icu \
+            blas lapack libtirpc cairo pango libjpeg-turbo libpng libtiff \
+            libx11 libxt libxmu xorgproto tcl tk texinfo zip unzip
+    elif command -v apt-get >/dev/null 2>&1; then
+        apt-get build-dep r-base r-base-core
+        apt-get install
+        apt-get install make subversion rsync ccache build-essential libreadline-dev \
+        gfortran xorg-dev libbz2-dev liblzma-dev libpcre2-dev \
+        libcurl4 libcurl4-openssl-dev libblas-dev libtirpc-dev
+    else
+        echo "Unsupported system: neither pacman nor apt-get was found"
+        exit 1
+    fi
     exit 0
 fi
 

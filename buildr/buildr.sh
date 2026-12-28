@@ -28,9 +28,9 @@ if [ "$OS" = "Darwin" ]; then
     ARCH=$(uname -m)
     OPTR=/opt/R/$ARCH
     export PATH="/opt/gfortran/bin:$OPTR/bin:$PATH"
-    deplist="svn gfortran pkg-config"
+    deplist="svn rsync gfortran pkg-config"
 else
-    deplist="svn ccache"
+    deplist="svn rsync ccache"
 fi
 
 echo "Checking for dependencies ($deplist) ..."
@@ -151,7 +151,12 @@ else
     export R_PAPERSIZE=letter
     export R_BATCHSAVE="--no-save --no-restore"
     export R_BROWSER=xdg-open
-    export PAGER=/usr/bin/pager
+    # /usr/bin/pager is Debian/Ubuntu only
+    if [ -x /usr/bin/pager ]; then
+        export PAGER=/usr/bin/pager
+    else
+        export PAGER=/usr/bin/less
+    fi
     export PERL=/usr/bin/perl
     export R_UNZIPCMD=/usr/bin/unzip
     export R_ZIPCMD=/usr/bin/zip
