@@ -8,6 +8,7 @@ AnnotationHub
 apeglm
 aroma.light
 beachmat
+bedbaser
 bindr
 bindrcpp
 BiocCheck
@@ -15,6 +16,7 @@ BiocFileCache
 biocGraph
 BiocParallel
 BSgenome.Hsapiens.UCSC.hg19.masked
+bugphyzz
 bugsigdbr
 Category
 caTools
@@ -29,6 +31,9 @@ cometExactTest
 ComplexHeatmap
 consensusOV
 cowplot
+CPTACdata
+curatedBreastData
+curatedCRCData
 curatedMetagenomicData
 curatedOvarianData
 curatedTCGAData
@@ -65,8 +70,11 @@ GSEABenchmarkeR
 HDF5Array
 hgu95av2.db
 HGNChelper
+HistoImagePlot
 HMP16SData
 hms
+imageFeatureTCGA
+imageTCGAutils
 iterators
 KEGGandMetacoreDzPathwaysGEO
 KEGGdzPathwaysGEO
@@ -80,6 +88,7 @@ Matrix
 mclust
 memuse
 mgsub
+MicrobiomeBenchmarkData
 MultiAssayExperiment
 multipanelfigure
 NMF
@@ -128,6 +137,8 @@ SPIA
 SummarizedExperiment
 taxize
 TCGAutils
+TENxIO
+terraTCGAdata
 tidytext
 tidyverse
 topGO
@@ -135,7 +146,9 @@ TxDb.Hsapiens.UCSC.hg19.knownGene
 TxDb.Hsapiens.UCSC.hg38.knownGene
 tximport
 tximportData
+VisiumIO
 wordcloud
+XeniumIO
 xml2
 zinbwave
 zoo
