@@ -4,15 +4,24 @@
 
 # It will NOT overwrite any existing files
 
+# Explicit check because `cp -n` warns on GNU and `--update=none` fails on macOS
+copy_new() {
+    if [[ -e ${2} || -L ${2} ]]; then
+        echo "Skipped: ${2} already exists"
+    else
+        cp -v "${1}" "${2}"
+    fi
+}
+
 if [[ ${1} = "README.md" || ${1} = "copyCONFIG.sh" ]]; then
     echo "Nothing to do with ${1}"
 elif [[ ${1} = "ssh-slash-config" ]]; then
-    cp -vn ./${1} $HOME/.ssh/config
+    copy_new "./${1}" "$HOME/.ssh/config"
 elif [[ ${1} = "air.toml" ]]; then
-    cp -vn ./${1} $HOME/${1}
+    copy_new "./${1}" "$HOME/${1}"
 elif [[ ${1} = "buildr.sh" ]]; then
     mkdir -p $HOME/src/svn
     ln -vs $HOME/github/config/buildr/${1} $HOME/src/svn/${1}
 else
-    cp -vn ./${1} $HOME/.${1}
+    copy_new "./${1}" "$HOME/.${1}"
 fi
