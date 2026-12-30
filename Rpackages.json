@@ -1,0 +1,226 @@
+[
+  {
+    "package": "AnVIL",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "AnVILAz",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "AnVILBase",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "AnVILGCP",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "AnVILPublish",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "AnVILVRS",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "AnVILWorkflow",
+    "organization": "sehyunohlab"
+  },
+  {
+    "package": "bedbaser",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "BiocAzul",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "BiocBaseUtils",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "BiocCheck",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "BiocHubsShiny",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "BiocIO",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "BiocPkgDash",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "bugphyzz",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "bugsigdbr",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "cBioPortalData",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "CNVRanger",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "consensusOV",
+    "organization": "bhklab"
+  },
+  {
+    "package": "CPTACdata",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "curatedBreastData",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "curatedCRCData",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "curatedMetagenomicData",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "curatedOvarianData",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "curatedTCGAData",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "doppelgangR",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "EnrichmentBrowser",
+    "organization": "lgeistlinger"
+  },
+  {
+    "package": "ffpe",
+    "organization": "bioc"
+  },
+  {
+    "package": "ffpeExampleData",
+    "organization": "bioc"
+  },
+  {
+    "package": "GCPtools",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "GenomicSuperSignature",
+    "organization": "shbrief"
+  },
+  {
+    "package": "GSEABenchmarkeR",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "HGNChelper",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "HistoImagePlot",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "HMP16SData",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "imageFeatureTCGA",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "imageTCGA",
+    "organization": "billila"
+  },
+  {
+    "package": "imageTCGAutils",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "lefser",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "MicrobiomeBenchmarkData",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "MultiAssayExperiment",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "OmicsMLRepoR",
+    "organization": "shbrief"
+  },
+  {
+    "package": "PathNet",
+    "organization": "lgeistlinger"
+  },
+  {
+    "package": "PathNetData",
+    "organization": "lgeistlinger"
+  },
+  {
+    "package": "RaggedExperiment",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "rols",
+    "organization": "shbrief"
+  },
+  {
+    "package": "RTCGAToolbox",
+    "organization": "mksamur"
+  },
+  {
+    "package": "safe",
+    "organization": "lgeistlinger"
+  },
+  {
+    "package": "shinybiocloader",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "SingleCellMultiModal",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "TCGAutils",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "TENxIO",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "terraTCGAdata",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "UniProt.ws",
+    "organization": "Bioconductor"
+  },
+  {
+    "package": "VisiumIO",
+    "organization": "waldronlab"
+  },
+  {
+    "package": "XeniumIO",
+    "organization": "waldronlab"
+  }
+]
