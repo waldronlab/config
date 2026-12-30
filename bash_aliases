@@ -18,37 +18,48 @@ alias rm='rm -i'
 alias del="$HOME/src/move_to_trash.sh"
 
 ## --- UPDATE THESE PATHS EACH BIOC RELEASE ---
-_r() { local v=$1 lib=$2; shift 2; R_LIBS_USER=$HOME/R/$lib $HOME/src/svn/$v/inst/bin/R "$@"; }
+_r() { local v=$1 lib=$2; shift 2; R_BIOC_LIB=$HOME/R/$lib R_LIBS_USER=$HOME/R/$lib $HOME/src/svn/$v/inst/bin/R "$@"; }
 alias Rold="_r r-4-5 bioc-oldrel --no-save --no-restore-data --no-environ"
 alias Rrel="_r r-4-6 bioc-release --no-save --no-restore-data --no-environ"
 alias Rdev="_r r-devel bioc-devel --no-save --no-restore-data --no-environ"
 
 ## --- UPDATE THESE PATHS EACH BIOC RELEASE ---
-_rstu() { local v=$1 lib=$2; RSTUDIO_WHICH_R=$HOME/src/svn/$v/inst/bin/R R_BIOC_LIB=$HOME/R/$lib rstudio; }
+_rstu() { local v=$1 lib=$2; RSTUDIO_WHICH_R=$HOME/src/svn/$v/inst/bin/R R_BIOC_LIB=$HOME/R/$lib R_LIBS_USER=$HOME/R/$lib rstudio; }
 alias rstuold="_rstu r-4-5 bioc-oldrel"
 alias rsturel="_rstu r-4-6 bioc-release"
 alias rstudev="_rstu r-devel bioc-devel"
 
 ## If you need independent R libraries for testing
-## alias r45="R_LIBS_USER=$HOME/R/r-4-5 $HOME/src/svn/r-4-5/inst/bin/R --no-save --no-restore-data --no-environ"
-## alias r46="R_LIBS_USER=$HOME/R/r-4-6 $HOME/src/svn/r-4-6/inst/bin/R --no-save --no-restore-data --no-environ"
-## alias devel="R_LIBS_USER=$HOME/R/r-devel $HOME/src/svn/r-devel/inst/bin/R --no-save --no-restore-data --no-environ"
+alias r45="R_LIBS_USER=$HOME/R/r-4-5 $HOME/src/svn/r-4-5/inst/bin/R --no-save --no-restore-data --no-environ"
+alias r46="R_LIBS_USER=$HOME/R/r-4-6 $HOME/src/svn/r-4-6/inst/bin/R --no-save --no-restore-data --no-environ"
+alias rdev="R_LIBS_USER=$HOME/R/r-devel $HOME/src/svn/r-devel/inst/bin/R --no-save --no-restore-data --no-environ"
 
 alias INSTALL='Rdev CMD INSTALL --no-test-load --no-staged-install'
 alias ddoc='Rdev -e "devtools::document()"'
 
-alias buildr="R_ENVIRON_USER=$HOME/.Renviron.bioc Rrel CMD build --no-build-vignettes"
-alias buildd="R_ENVIRON_USER=$HOME/.Renviron.bioc Rdev CMD build --no-build-vignettes"
+## --- UPDATE THESE VERSIONS EACH BIOC RELEASE ---
+## Build system settings, from a clone of github.com/Bioconductor/BBS (devel);
+## R ignores a missing file, so 'git pull' there when a new version is added
+alias buildr="R_ENVIRON_USER=$HOME/bioc/BBS/3.24/Renviron.bioc Rrel CMD build --no-build-vignettes"
+alias buildd="R_ENVIRON_USER=$HOME/bioc/BBS/3.25/Renviron.bioc Rdev CMD build --no-build-vignettes"
 
-alias checkr="R_ENVIRON_USER=$HOME/.Renviron.bioc time Rrel CMD check --no-vignettes --no-manual"
-alias checkd="time _R_CHECK_SUGGESTS_ONLY_=true _R_CHECK_FORCE_SUGGESTS_=false R_ENVIRON_USER=$HOME/.Renviron.bioc Rdev CMD check --no-vignettes --no-manual"
+alias checkr="time R_ENVIRON_USER=$HOME/bioc/BBS/3.24/Renviron.bioc Rrel CMD check --no-vignettes --no-manual"
+alias checkd="time _R_CHECK_SUGGESTS_ONLY_=true _R_CHECK_FORCE_SUGGESTS_=false R_ENVIRON_USER=$HOME/bioc/BBS/3.25/Renviron.bioc Rdev CMD check --no-vignettes --no-manual"
 
 alias coverage='Rdev -e "covr::package_coverage(type = \"all\")"'
 
 alias bioccheck='Rdev -e "BiocCheck::BiocCheck()"'
 
 ## --- UPDATE THESE PATHS EACH BIOC RELEASE ---
-_rvim() { local v=$1 lib=$2; shift 2; R_LIBS_USER=$HOME/R/$lib RLOC=$HOME/src/svn/$v/inst/bin command vim "$@"; }
+## R_BIOC_LIB: ~/.Renviron sets R_LIBS_USER from it, overriding R_LIBS_USER
+## RCOMP: per-library Nvim-R cache, so vimcom_info matches this library's R
+_rvim() {
+    local v=$1 lib=$2; shift 2
+    mkdir -p "$HOME/.cache/Vim-R/$lib"
+    R_BIOC_LIB=$HOME/R/$lib R_LIBS_USER=$HOME/R/$lib \
+        RCOMP=$HOME/.cache/Vim-R/$lib \
+        RLOC=$HOME/src/svn/$v/inst/bin command vim "$@"
+}
 alias vimo="_rvim r-4-5 bioc-oldrel"
 alias vimr="_rvim r-4-6 bioc-release"
 alias vimd="_rvim r-devel bioc-devel"
